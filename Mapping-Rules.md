@@ -57,18 +57,19 @@ The following sections/tables provide an overview how each ECSS-E-TM-`0-25 type 
 
 ## Reference Data
 
-| ECSS-E-TM-10-25 Annex A                | ReqIF                                | Comments |
-|----------------------------------------|--------------------------------------|----------|
-| __ScalarParameterType__                | __DatatypeDefinition__               | -        |
-| BooleanParameterType                   | DatatypeDefinitionBoolean            | -        |
-| DateTimeParameterType                  | DatatypeDefinitionDate               | -        |
-| EnumerationParameterType               | DatatypeDefinitionEnumeration        | -        |
-| EnumerationValueDefinition             | EnumValue                            | -        |
-| __QuantityKind__                       | DatatypeDefinitionInteger            | -        |
-| __QuantityKind__                       | DatatypeDefinitionReal               | -        |
-| TextParameterType                      | DatatypeDefinitionString             | -        |
-| TextParameterType                      | DatatypeDefinitionXHTML              | -        |
-| Category and ParameterizedCategoryRule | SpecObjectType + AttributeDefinition | -        |
+| ECSS-E-TM-10-25 Annex A                | ReqIF                                | Comments                    |
+|----------------------------------------|--------------------------------------|---------------------------- |
+| __ScalarParameterType__                | __DatatypeDefinition__               | -                           |
+| BooleanParameterType                   | DatatypeDefinitionBoolean            | -                           |
+| DateParameterType                      | DatatypeDefinitionDate               | -                           |
+| DateTimeParameterType                  | DatatypeDefinitionDate               | -                           |
+| EnumerationParameterType               | DatatypeDefinitionEnumeration        | -                           |
+| EnumerationValueDefinition             | EnumValue                            | -                           |
+| __QuantityKind__                       | DatatypeDefinitionInteger            | -                           |
+| __QuantityKind__                       | DatatypeDefinitionReal               | -                           |
+|                                        | DatatypeDefinitionString             | all text is mapped to XHTML |
+| TextParameterType                      | DatatypeDefinitionXHTML              | -                           |
+| Category and ParameterizedCategoryRule | SpecObjectType + AttributeDefinition | -                           |
 
 ## Requirements Data
 
