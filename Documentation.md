@@ -8,7 +8,7 @@
 1. [[Solution Structure|Solution-Structure]]
 
 ## Mapping
-1. [[Mapping Rules|Mapping-Rules.md]]
+1. [[Mapping Rules|Mapping-Rules]]
 
 ## Developer Environment
 1. [[Developers Experience|Developers-Experience]]
