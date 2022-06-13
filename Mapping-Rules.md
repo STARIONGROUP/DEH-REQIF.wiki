@@ -44,10 +44,10 @@ A ReqIF template is provided that contains `DatatypeDefinition`s, `SpecObjectTyp
   - Step 2: Map the existing `DataTypeDefinition`s to `ParameterType`s (this can be prepared in a mapping document that is also read or by means of the ECSS-E-TM-10-25 `ExternalIdentifierMap` and `IdCorrespondence`). In case not all `DataTypeDefinition` have been mapped a warning shall be issued, the ReqIF generation shall continue.
   - Step 3: Assert that only `SpecObjectType` exists, in case multiple exist issue a warning stating that the first one will be used and continue.
   - Step 4: Assert that only `SpecificationType` exists, in case multiple exist issue a warning stating that the first one will be used and continue.
-  - Step 5: Create for each `Requirement` a `SpecObject`, for each `SimpleParamterValue` contained by the `RequirementsSpecification` create a corresponding 
+  - Step 5: Create for each `Requirement` a `SpecObject`, for each `SimpleParamterValue` contained by the `Requirement` create a corresponding `AttributeValue`. In case no `SimpleParamterValue` exists in the `Requirement` then create one with the default value set.
   - Step 6: Create for each `RequirementsSpecification` a `Specification`, for each `SimpleParamterValue` contained by the `RequirementsSpecification` create a corresponding `AttributeValue`. In case no `SimpleParamterValue` exists in the `RequirementsSpecification` then create one with the default value set.
   - Step 7: Add the `RequirementGroup`s and `Requiremnt`s as `SpecHierarchy` objects to the associated `RequirementsSpecification`.
-  - Step 8: write the ReqIF file, do **not** overwrite the template.
+  - Step 8: write a new ReqIF file that contains the template specified `DataTypeDefinition`s and `SpecType`s, do **not** overwrite the template.
 
 > NOTE: currently a ReqIF template that contains at most one `SpecObjectType` and at most one `SpecificationType` can be supported. In case more are present, only the first ones will be used and applied to all `Requirement`s and `RequirementsSpecification`s respectively.
 
