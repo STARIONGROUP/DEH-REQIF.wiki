@@ -41,35 +41,16 @@ No ReqIF template has been provided that states what the structure of the ReqIF 
 A ReqIF template is provided that contains `DatatypeDefinition`s, `SpecObjectType`s and `SpecificationType`s. The ReqIF template is in the lead, the data needs to be mapped to ECSS-E-TM-10-25.
 
   - Step 1: Read the provided ReqIF template.
-  - Step 2: Map the existing `DataTypeDefinition`s to `ParameterType`s (this can be prepared in a mapping document that is also read or by means of the ECSS-E-TM-10-25 `ExternalIdentifierMap` and `IdCorrespondence`). In case not all `DataTypeDefinition` have been mapped a warning shall be issued, the ReqIF generation shall continue.
+  - Step 2: Map the existing `AttributeDefinition`s to `ParameterType`s (this can be prepared in a mapping document that is also read or by means of the ECSS-E-TM-10-25 `ExternalIdentifierMap` and `IdCorrespondence`). In case not all `AttributeDefinition`s have been mapped a warning shall be issued, the ReqIF generation shall continue.
   - Step 3: Assert that only `SpecObjectType` exists, in case multiple exist issue a warning stating that the first one will be used and continue.
   - Step 4: Assert that only `SpecificationType` exists, in case multiple exist issue a warning stating that the first one will be used and continue.
-  - Step 5: Create for each `Requirement` a `SpecObject`, for each `SimpleParamterValue` contained by the `Requirement` create a corresponding `AttributeValue`. In case no `SimpleParamterValue` exists in the `Requirement` then create one with the default value set.
-  - Step 6: Create for each `RequirementsSpecification` a `Specification`, for each `SimpleParamterValue` contained by the `RequirementsSpecification` create a corresponding `AttributeValue`. In case no `SimpleParamterValue` exists in the `RequirementsSpecification` then create one with the default value set.
-  - Step 7: Add the `RequirementGroup`s and `Requiremnt`s as `SpecHierarchy` objects to the associated `RequirementsSpecification`.
-  - Step 8: write a new ReqIF file that contains the template specified `DataTypeDefinition`s and `SpecType`s, do **not** overwrite the template.
+  - Step 5: Create for each `Requirement` a `SpecObject`, for each `SimpleParameterValue` contained by the `Requirement` create a corresponding `AttributeValue`. In case no `SimpleParameterValue` exists in the `Requirement` then create one with the default value set.
+  - Step 6: Create for each `RequirementsSpecification` a `Specification`, for each `SimpleParameterValue` contained by the `RequirementsSpecification` create a corresponding `AttributeValue`. In case no `SimpleParameterValue` exists in the `RequirementsSpecification` then create one with the default value set.
+  - Step 7: Create for each `RequirementsGroup` a `SpecObject`, for each `SimpleParameterValue` contained by the `RequirementsGroup` create a corresponding `AttributeValue`. In case no `SimpleParameterValue` exists in the `RequirementsGroup` then create one with the default value set.
+  - Step 8: Add the `RequirementGroup`s and `Requirement`s as `SpecHierarchy` objects to the associated `RequirementsSpecification`.
+  - Step 9: write a new ReqIF file that contains the template specified `DataTypeDefinition`s and `SpecType`s, do **not** overwrite the template.
 
 > NOTE: currently a ReqIF template that contains at most one `SpecObjectType` and at most one `SpecificationType` can be supported. In case more are present, only the first ones will be used and applied to all `Requirement`s and `RequirementsSpecification`s respectively.
-
-# Mapping Rules
-
-The following sections/tables provide an overview how each ECSS-E-TM-`0-25 type is mapped to a ReqIF type.
-
-## Reference Data
-
-| ECSS-E-TM-10-25 Annex A                | ReqIF                                | Comments                    |
-|----------------------------------------|--------------------------------------|---------------------------- |
-| __ScalarParameterType__                | __DatatypeDefinition__               | -                           |
-| BooleanParameterType                   | DatatypeDefinitionBoolean            | -                           |
-| DateParameterType                      | DatatypeDefinitionDate               | -                           |
-| DateTimeParameterType                  | DatatypeDefinitionDate               | -                           |
-| EnumerationParameterType               | DatatypeDefinitionEnumeration        | -                           |
-| EnumerationValueDefinition             | EnumValue                            | -                           |
-| __QuantityKind__                       | DatatypeDefinitionInteger            | -                           |
-| __QuantityKind__                       | DatatypeDefinitionReal               | -                           |
-|                                        | DatatypeDefinitionString             | all text is mapped to XHTML |
-| TextParameterType                      | DatatypeDefinitionXHTML              | -                           |
-| Category and ParameterizedCategoryRule | SpecObjectType + AttributeDefinition | -                           |
 
 ## Requirements Data
 
