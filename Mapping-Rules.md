@@ -52,6 +52,23 @@ A ReqIF template is provided that contains `DatatypeDefinition`s, `SpecObjectTyp
 
 > NOTE: currently a ReqIF template that contains at most one `SpecObjectType` and at most one `SpecificationType` can be supported. In case more are present, only the first ones will be used and applied to all `Requirement`s and `RequirementsSpecification`s respectively.
 
+# Mapping Rules
+
+The following sections/tables provide an overview how each ECSS-E-TM-`0-25 type is mapped to a ReqIF type.
+## Reference Data
+| ECSS-E-TM-10-25 Annex A                | ReqIF                                | Comments                    |
+|----------------------------------------|--------------------------------------|---------------------------- |
+| __ScalarParameterType__                | __DatatypeDefinition__               | -                           |
+| BooleanParameterType                   | DatatypeDefinitionBoolean            | -                           |
+| DateParameterType                      | DatatypeDefinitionDate               | -                           |
+| DateTimeParameterType                  | DatatypeDefinitionDate               | -                           |
+| EnumerationParameterType               | DatatypeDefinitionEnumeration        | -                           |
+| EnumerationValueDefinition             | EnumValue                            | -                           |
+| __QuantityKind__                       | DatatypeDefinitionInteger            | -                           |
+| __QuantityKind__                       | DatatypeDefinitionReal               | -                           |
+|                                        | DatatypeDefinitionString             | all text is mapped to XHTML |
+| TextParameterType                      | DatatypeDefinitionXHTML              | -                           |
+
 ## Requirements Data
 
 | ECSS-E-TM-10-25 Annex A                | ReqIF               | Comments |
